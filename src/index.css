@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark site background with pastel cards */
+    --background: 0 0% 0%; /* black */
+    --foreground: 210 20% 96%; /* near-white text */
+
+    --card: 220 14% 12%; /* dark pastel card */
+    --card-foreground: 210 20% 96%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 15%;
+
+    --primary: 200 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+  --muted: 220 12% 8%;
+  --muted-foreground: 210 12% 78%;
+
+    --accent: 200 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 90% 60%;
+    --warning-foreground: 0 0% 15%;
+
+    --success: 140 60% 50%;
+    --success-foreground: 0 0% 100%;
+
+  --border: 220 12% 18%;
+  --input: 220 12% 14%;
+  --ring: 200 80% 60%;
+
+    --radius: 0.75rem;
+    
+  --gradient-sky: linear-gradient(135deg, hsl(200, 80%, 60%), hsl(220, 70%, 65%));
+    --gradient-earth: linear-gradient(135deg, hsl(140, 60%, 50%), hsl(160, 55%, 45%));
+    --gradient-alert: linear-gradient(135deg, hsl(38, 90%, 60%), hsl(0, 80%, 60%));
+  --premium-accent-1: 196 78% 49%; /* cyan */
+  --premium-accent-2: 270 60% 52%; /* purple */
+  --premium-accent-3: 44 100% 55%; /* gold */
+    
+    --shadow-card: 0 2px 8px -2px hsl(200 80% 60% / 0.15);
+    --shadow-card-hover: 0 8px 24px -4px hsl(200 80% 60% / 0.25);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 12% 8%;
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 217 75% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 12% 10%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 220 12% 18%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 25% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 210 20% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 210 20% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 200 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 18%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 200 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 90% 60%;
+    --warning-foreground: 0 0% 15%;
+
+    --success: 140 60% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 210 20% 20%;
+    --input: 210 20% 20%;
+    --ring: 200 80% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+:root {
+  --ui-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+@layer base {
+  body {
+    font-family: var(--ui-font);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    letter-spacing: -0.01em;
+  }
+
+  .btn-premium {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-white shadow-lg;
+    background: linear-gradient(90deg, rgba(34,193,195,1) 0%, rgba(106,17,203,1) 100%);
+  }
+
+  .card-premium {
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px -10px rgba(20,20,40,0.6);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  /* nicer legend for recharts pie */
+  .recharts-legend-item text {
+    font-weight: 600;
+    fill: rgba(255,255,255,0.9);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* allow video to show through by using transparent background here; gradients applied to panels/cards */
+    background: transparent;
+  }
+
+  /* utility overlay to use on panels when you want a slightly lighter backdrop */
+  .site-overlay {
+    background: linear-gradient(180deg, rgba(255,236,192,0.03), rgba(255,194,155,0.02));
+    border: 1px solid rgba(255,255,255,0.02);
+  }
+}
